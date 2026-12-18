@@ -1,0 +1,26 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h3>My Submitted Applications</h3>
+<table class="table table-bordered bg-white mt-3">
+  <thead>
+    <tr>
+      <th>Job Role</th>
+      <th>Company</th>
+      <th>Applied On</th>
+      <th>Resume</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+      <tr>
+        <td>{{ app.job.title }}</td>
+        <td>{{ app.job.company_name }}</td>
+        <td>{{ app.applied_at|date:"d M Y, H:i" }}</td>
+        <td><a href="{{ app.resume.url }}" target="_blank">View Resume</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">You haven't applied to any jobs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

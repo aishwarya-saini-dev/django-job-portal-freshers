@@ -1,0 +1,22 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3>{{ job.title }}</h3>
+    <h5 class="text-muted">{{ job.company_name }} — {{ job.location }}</h5>
+    <p><strong>Job Type:</strong> {{ job.job_type }} | <strong>Compensation:</strong> {{ job.stipend_or_salary }}</p>
+    <hr>
+    <p>{{ job.description|linebreaks }}</p>
+    {% if user.is_authenticated %}
+      {% if already_applied %}
+        <span class="badge bg-success p-2">Already Applied</span>
+      {% else %}
+        <a href="{% url 'apply_job' job.pk %}" class="btn btn-success">Apply Now</a>
+      {% endif %}
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-primary">Login to Apply</a>
+    {% endif %}
+    <a href="{% url 'job_list' %}" class="btn btn-secondary">Back to Jobs</a>
+  </div>
+</div>
+{% endblock %}

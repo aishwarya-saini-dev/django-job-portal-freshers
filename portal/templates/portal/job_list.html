@@ -1,0 +1,30 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h2 class="mb-3">Available Fresher Job Openings</h2>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-9">
+    <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by role, company, or location...">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-primary w-100">Search Jobs</button>
+  </div>
+</form>
+
+<div class="row">
+  {% for job in jobs %}
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ job.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ job.company_name }} • {{ job.location }}</h6>
+          <p class="mb-1"><strong>Type:</strong> {{ job.job_type }} | <strong>Package/Stipend:</strong> {{ job.stipend_or_salary }}</p>
+          <p class="card-text">{{ job.description|truncatewords:25 }}</p>
+          <a href="{% url 'job_detail' job.pk %}" class="btn btn-sm btn-outline-primary">View & Apply</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No jobs found right now. Add jobs via Django Admin panel.</p>
+  {% endfor %}
+</div>
+{% endblock %}
